@@ -13,7 +13,7 @@ Password-Protected RTC Configuration
 8. [Demonstration Settings](#8.DemonstrationSettings)
 9. [Example UART0 Terminal Log](#9.ExampleUART0TerminalLog)
 10. [Development Milestones](#10.DevelopmentMilestones)
-        - [Software organization ](#Softwareorganization )
+   - [Software organization ](#Softwareorganization )
 11. [Validation Tests ](#11.ValidationTests)
 12. [Implementation Notes](#12.ImplementationNotes)
 13. [Expected Outcome ](#13.ExpectedOutcome)
