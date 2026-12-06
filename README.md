@@ -1,29 +1,174 @@
-# SmartGate
-SmartGate is an LPC2148-based Authorized Visitor Management System that uses keypad-based ID verification, RTC timestamping, and password-protected administrator access to manage visitor entry, exit, occupancy, and visit duration with LCD and UART monitoring.
+#SmartGate: Authorized Visitor Management System with 
+Password-Protected RTC Configuration 
 
 ## Table of Contents
-1. [Introduction](#1-introduction)
-2. [Methodology](#2-methodology)  
-   - [Directions Considered](#directions-considered)  
-   - [Problem Statement](#problem-statement)
-   - [System Design Approach](#system-design-approach)
-   - [State Diagram](#state-diagram)  
-   - [State Table](#state-table)
-3. [RTL Code](#RTL-Code)
-   - [RTL Schematic View](#RTL-Schematic-View)
-4. [TESTBENCH](#TESTBENCH)    
-5. [Output Waveforms](#Output-Waveforms)
+1. [Project Overview](#1.ProjectOverview)
+2. [2.Objectives ](#2.Objectives )
+3. [3.Hardware Requirements](#2.HardwareRequirements )
+4. [4.System Architecture and Block Diagram ](#4.SystemArchitectureandBlockDiagram )
+5. [5.Hardware Connections](#5.HardwareConnections)
+6. [6.Step-by-Step Working](#6.Step-by-StepWorking)
+7. [7.Keypad Operations ](#7.KeypadOperations) 
+   - [LCD Display Requirements ](#LCDDisplayRequirements )
+8. [8.Demonstration Settings](#8.DemonstrationSettings)
+9. [9.Example UART0 Terminal Log](#9.ExampleUART0TerminalLog)
+10.[10.Development Milestones](#10.DevelopmentMilestones)      
+   - [Software organization ](#Softwareorganization )
+11.[11.Validation Tests ](#11.ValidationTests )
+12.[12.Implementation Notes](#12.ImplementationNotes)
+13.[13.Expected Outcome ](#13.ExpectedOutcome)
+14.[14.Student Deliverables](#14.studentDeliverables)
+15.[15.	Advantages](#15.Advantages)
+16.[16.Disadvantages and Limitations](#16.DisadvantagesandLimitations)
+  
 
+
+## 1.Project Overview
+
+SmartGate is an LPC2148-based visitor management system that accepts only predefined Visitor IDs stored in Flash program memory. A 4×4 keypad accepts IDs; two GPIO switches register entry and exit. The internal RTC timestamps transactions. A dedicated EINT1 switch requests password-protected RTC configuration. A 16×2 LCD is the primary local interface; UART0 provides detailed logs to a PC. 
+
+SmartGate is an LPC2148 ARM7-based Authorized Visitor Management System developed using Embedded C. The system manages visitor entry and exit by validating predefined Visitor IDs stored in Flash memory.
+
+It uses a 4×4 keypad for visitor identification, GPIO switches for entry and exit registration, and an internal Real-Time Clock (RTC) to record timestamps. A 16×2 LCD displays visitor information and system status, while UART0 transmits transaction logs to a PC.
+
+The system also provides password-protected administrator access through an external interrupt (EINT1), allowing authorized administrators to configure RTC date and time.
+
+
+## 2. Objectives
+•	Validate Visitor IDs against a predefined Flash database. 
+•	Register authorized entry and exit and maintain occupancy and visit duration. 
+•	Use EINT1 to request password-protected RTC editing through LCD and keypad. 
+•	Reject unauthorized IDs, duplicate entries and invalid exits. 
+•	Record administrator authentication and RTC changes. 
+•	Display status and errors on LCD and transmit timestamped logs through UART0. 
+
+
+## 3.	Hardware Requirements 
+<img width="745" height="292" alt="image" src="https://github.com/user-attachments/assets/363a2968-2d0c-4084-a137-1a31d44228c2" />
+
+## 4.	System Architecture and Block Diagram 
+<img width="915" height="614" alt="image" src="https://github.com/user-attachments/assets/12a5c278-1888-4426-b041-7d0080b64549" />
+Figure 1. SmartGate system architecture with Flash-based IDs and administrator configuration interrupt. 
+
+The keypad accepts IDs and administrator credentials. SW1 and SW2 register entry and exit; EINT1 requests administrator authentication. The RTC supplies timestamps, RAM maintains visitor status, and UART0 reports events to the PC. 
+
+## 5.	Hardware Connections 
+<img width="728" height="253" alt="image" src="https://github.com/user-attachments/assets/a6e79570-3c03-4fc3-b1de-f1964291cdd6" />
+<img width="726" height="102" alt="image" src="https://github.com/user-attachments/assets/e6c0938c-ae8c-4d76-aa1f-266b52dedca2" />
+Use P0.3/EINT1 if accessible and free on the trainer board. Preserve standard LCD and UART0 wiring. Use active-low switches with suitable pull-ups and compatible logic levels. 
+
+## 6.	Step-by-Step Working 
+Initialization: Initialize LCD first for debugging, then GPIO, keypad, RTC, timers, EINT1/VIC and UART0. Initialize visitor status and display system readiness. 
+Visitor identification: Enter a four-digit ID and press #. Search the predefined Flash database; reject unknown IDs and display the result. Clear the selected ID after each transaction. 
+Entry: Press SW1 after ID validation. Reject duplicate entry; otherwise record the RTC timestamp, mark the visitor inside and increment occupancy. 
+Exit: Press SW2 after ID validation. Reject an ID not currently inside; otherwise record the exit timestamp, calculate duration and decrement occupancy. 
+Configuration request: Press SW3 (EINT1). The ISR sets a volatile request flag and acknowledges the interrupt. The main loop cancels pending visitor input and opens the administrator password prompt. 
+Authentication: Enter the predefined password using the keypad; mask digits on LCD. Reject incorrect passwords; after three failures lock administrator access for 30 seconds. Do not log passwords. 
+RTC editing: After authentication, edit date and time using the keypad. Validate before committing; allow changes only when occupancy is zero. # confirms, * cancels, D exits. 
+Close the session after update, cancellation or 60 seconds of inactivity. 
+Logging: Transmit timestamped entry, exit, unauthorized ID, authentication and RTC update events via UART0. Log both old and new RTC values. 
+
+## 7.	Keypad Operations 
+
+<img width="737" height="200" alt="image" src="https://github.com/user-attachments/assets/5cf87f91-d61c-47f7-b350-f69d7a0edc69" />
+
+## LCD Display Requirements 
+Normal: TIME:10:30:00 / VISITORS IN: 00 
  
+ID input: ENTER VISITOR ID / 1001 #=OK 
+ 
+Entry: ID:1001 ENTRY OK / VISITORS IN: 01 
+ 
+Admin: ENTER PASSWORD / **** #=OK 
+ 
+RTC: SET TIME HHMMSS / 103000 #=OK 
+ 
+Error: INVALID ID / ACCESS DENIED  
+Each slash separates LCD rows (maximum 16 characters). Validate calendar dates, leap years and time ranges. Reject invalid input without changing RTC values. 
 
-# 1. Introduction
-SmartGate is an embedded-based Authorized Visitor Management System developed using the LPC2148 ARM7 microcontroller. The system is designed to manage visitor entry and exit securely by verifying predefined Visitor IDs stored in Flash memory. It uses a 4×4 keypad for entering visitor IDs, GPIO switches for entry and exit operations, and an internal Real-Time Clock (RTC) to record accurate timestamps.
+## 8.	Demonstration Settings 
+<img width="732" height="187" alt="image" src="https://github.com/user-attachments/assets/a377e48f-2783-4f29-8035-150b8295f207" />
+Store authorized IDs and the demonstration password as read-only constants in Flash. Maintain visitor status and timestamps in RAM. The credential is for laboratory demonstration only. 
 
-A 16×2 LCD displays visitor information, system status, and error messages, while UART0 provides transaction logs to a PC. Additionally, the system includes password-protected administrator access through an external interrupt (EINT1), allowing authorized administrators to modify RTC settings securely.
+## 9.	Example UART0 Terminal Log 
+SMARTGATE READY | 24/11/2026 09:00:00 
+ 
+09:15:20 ID=1001 ENTRY | INSIDE=01 
+ 
+09:20:15 ID=2001 UNAUTHORIZED 
+ 
+10:30:30 ID=1001 EXIT | DURATION=01:15:10 | INSIDE=00 
+ 
+10:40:00 EINT1 ADMIN REQUEST 
+ 
+10:40:05 AUTHENTICATION SUCCESS 
+ 
+RTC OLD: 24/11/2026 10:40:30 
+ 
+RTC NEW: 24/11/2026 10:45:00 
+ 
+ADMIN SESSION CLOSED 
 
-The main objective of SmartGate is to improve visitor monitoring, prevent unauthorized access, maintain visitor occupancy records, and provide reliable entry and exit tracking.
+Development approach: Complete and verify the LCD driver first. Reuse it to display intermediate values, input states and errors at every subsequent milestone. Complete each milestone and demonstrate its expected result before proceeding. 
 
-# 2. Methodology
+## 10.	Development Milestones 
+<img width="730" height="462" alt="image" src="https://github.com/user-attachments/assets/f8b56f97-3459-4866-91b7-7da1fcbcc431" />
+
+## Software organization 
+Maintain separate reusable driver files: lcd.c/h, gpio.c/h, keypad.c/h, rtc.c/h, timer.c/h, interrupt.c/h and uart.c/h. Use database.c/h for authorized IDs, visitor.c/h for transaction logic, menu.c/h for administrator authentication and RTC editing, main.c for integration and Startup.s for ARM7 startup. Use register-level Embedded C in Keil µVision. 
+Milestone acceptance: Demonstrate each module on hardware, record LCD output and test results, and retain the tested source files. Do not proceed until the current milestone passes. 
+
+## 11.	Validation Tests 
+
+<img width="732" height="467" alt="image" src="https://github.com/user-attachments/assets/13651581-f0da-468e-bf73-664115afb78b" />
+
+## 12.	Implementation Notes 
+Use CCLK 60 MHz and PCLK 15 MHz; UART0 at 9600 baud, 8N1. Configure EINT1 for falling edges, debounce switches, clear EXTINT by writing bit 1 and acknowledge VIC. Keep ISR short; perform LCD, keypad, RTC and UART work in the main loop. Use a timer for lockout and session timeout. RTC edits are restricted to zero occupancy to preserve duration calculations. RAM records are lost on reset; capture serial logs on the PC. 
+
+## 13.	Expected Outcome 
+Students demonstrate a working ARM7 visitor management system integrating LCD, GPIO, keypad, Flash-based ID validation, RTC, timers, EINT1/VIC, password-protected configuration and timestamped UART reporting. 
+
+## 14.	Student Deliverables 
+
+Submit the complete Keil project and modular source files, hardware diagram, milestone-wise test records, LCD photographs, UART logs and final demonstration of authorized entry/exit and administrator RTC configuration. 
+
+## 15.	Advantages 
+
+•	Rejects unregistered Visitor IDs. 
+•	Prevents duplicate entry and invalid exit registrations. 
+•	Provides standalone monitoring through LCD and keypad. 
+•	Restricts RTC editing to authenticated administrators. 
+•	Maintains occupancy and visit duration. 
+•	Provides timestamped serial logs for auditing. 
+•	Supports modular development and LCD-based debugging. 
+
+## 16.	Disadvantages and Limitations 
+
+•	Fixed IDs require firmware modification to add or remove users. 
+•	Fixed administrator password requires reprogramming. 
+•	RAM-based visitor records are lost on reset. 
+•	Historical logs require PC-side capture. 
+•	Knowing an authorized ID does not verify personal identity. 
+•	No remote administration in the basic version. 
+•	Hardcoded credentials are unsuitable for production security. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 The SmartGate Authorized Visitor Management System is implemented using the LPC2148 ARM7 microcontroller. The methodology involves the following steps:
 
 ##1. System Initialization
