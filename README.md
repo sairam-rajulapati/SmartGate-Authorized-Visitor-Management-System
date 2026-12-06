@@ -1,5 +1,4 @@
-# SmartGate: Authorized Visitor Management System with 
-Password-Protected RTC Configuration 
+# SmartGate: Authorized Visitor Management System with Password-Protected RTC Configuration 
 
 ## Table of Contents
 1. [Project Overview](#1.ProjectOverview)
@@ -25,7 +24,7 @@ Password-Protected RTC Configuration
 
 ## 1.Project Overview
 
-SmartGate is an LPC2148-based visitor management system that accepts only predefined Visitor IDs stored in Flash program memory. A 4×4 keypad accepts IDs; two GPIO switches register entry and exit. The internal RTC timestamps transactions. A dedicated EINT1 switch requests password-protected RTC configuration. A 16×2 LCD is the primary local interface; UART0 provides detailed logs to a PC. 
+-SmartGate is an LPC2148-based visitor management system that accepts only predefined Visitor IDs stored in Flash program memory. A 4×4 keypad accepts IDs; two GPIO switches register entry and exit. The internal RTC timestamps transactions. A dedicated EINT1 switch requests password-protected RTC configuration. A 16×2 LCD is the primary local interface; UART0 provides detailed logs to a PC. 
 
 SmartGate is an LPC2148 ARM7-based Authorized Visitor Management System developed using Embedded C. The system manages visitor entry and exit by validating predefined Visitor IDs stored in Flash memory.
 
