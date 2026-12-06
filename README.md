@@ -12,14 +12,16 @@ Password-Protected RTC Configuration
    - [LCD Display Requirements ](#LCDDisplayRequirements )
 8. [Demonstration Settings](#8.DemonstrationSettings)
 9. [Example UART0 Terminal Log](#9.ExampleUART0TerminalLog)
-10.[Development Milestones](#10.DevelopmentMilestones)      
-   - [Software organization ](#Softwareorganization )
-11.[Validation Tests ](#11.ValidationTests )
-12.[Implementation Notes](#12.ImplementationNotes)
-13.[Expected Outcome ](#13.ExpectedOutcome)
-14.[Student Deliverables](#14.studentDeliverables)
-15.[Advantages](#15.Advantages)
-16.[Disadvantages and Limitations](#16.DisadvantagesandLimitations)
+10. [Development Milestones](#10.DevelopmentMilestones)
+        - [Software organization ](#Softwareorganization )
+11. [Validation Tests ](#11.ValidationTests)
+12. [Implementation Notes](#12.ImplementationNotes)
+13. [Expected Outcome ](#13.ExpectedOutcome)
+14. [Student Deliverables](#14.studentDeliverables)
+15. [Advantages](#15.Advantages)
+16. [Disadvantages and Limitations](#16.DisadvantagesandLimitations)
+
+
   
 
 
