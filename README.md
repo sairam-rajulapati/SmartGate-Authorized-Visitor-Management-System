@@ -1,4 +1,4 @@
-#SmartGate: Authorized Visitor Management System with 
+# SmartGate: Authorized Visitor Management System with 
 Password-Protected RTC Configuration 
 
 ## Table of Contents
@@ -21,8 +21,6 @@ Password-Protected RTC Configuration
 15. [Advantages](#15.Advantages)
 16. [Disadvantages and Limitations](#16.DisadvantagesandLimitations)
 
-
-  
 
 
 ## 1.Project Overview
@@ -61,14 +59,22 @@ The keypad accepts IDs and administrator credentials. SW1 and SW2 register entry
 Use P0.3/EINT1 if accessible and free on the trainer board. Preserve standard LCD and UART0 wiring. Use active-low switches with suitable pull-ups and compatible logic levels. 
 
 ## 6.	Step-by-Step Working 
-Initialization: Initialize LCD first for debugging, then GPIO, keypad, RTC, timers, EINT1/VIC and UART0. Initialize visitor status and display system readiness. 
-Visitor identification: Enter a four-digit ID and press #. Search the predefined Flash database; reject unknown IDs and display the result. Clear the selected ID after each transaction. 
+Initialization: Initialize LCD first for debugging, then GPIO, keypad, RTC, timers, EINT1/VIC and UART0. Initialize visitor status and display system readiness.
+
+Visitor identification: Enter a four-digit ID and press #. Search the predefined Flash database; reject unknown IDs and display the result. Clear the selected ID after each transaction.
+
 Entry: Press SW1 after ID validation. Reject duplicate entry; otherwise record the RTC timestamp, mark the visitor inside and increment occupancy. 
+
 Exit: Press SW2 after ID validation. Reject an ID not currently inside; otherwise record the exit timestamp, calculate duration and decrement occupancy. 
+
 Configuration request: Press SW3 (EINT1). The ISR sets a volatile request flag and acknowledges the interrupt. The main loop cancels pending visitor input and opens the administrator password prompt. 
+
 Authentication: Enter the predefined password using the keypad; mask digits on LCD. Reject incorrect passwords; after three failures lock administrator access for 30 seconds. Do not log passwords. 
+
 RTC editing: After authentication, edit date and time using the keypad. Validate before committing; allow changes only when occupancy is zero. # confirms, * cancels, D exits. 
+
 Close the session after update, cancellation or 60 seconds of inactivity. 
+
 Logging: Transmit timestamped entry, exit, unauthorized ID, authentication and RTC update events via UART0. Log both old and new RTC values. 
 
 ## 7.	Keypad Operations 
@@ -136,7 +142,6 @@ Students demonstrate a working ARM7 visitor management system integrating LCD, G
 Submit the complete Keil project and modular source files, hardware diagram, milestone-wise test records, LCD photographs, UART logs and final demonstration of authorized entry/exit and administrator RTC configuration. 
 
 ## 15.	Advantages 
-
 •	Rejects unregistered Visitor IDs. 
 •	Prevents duplicate entry and invalid exit registrations. 
 •	Provides standalone monitoring through LCD and keypad. 
@@ -146,7 +151,6 @@ Submit the complete Keil project and modular source files, hardware diagram, mil
 •	Supports modular development and LCD-based debugging. 
 
 ## 16.	Disadvantages and Limitations 
-
 •	Fixed IDs require firmware modification to add or remove users. 
 •	Fixed administrator password requires reprogramming. 
 •	RAM-based visitor records are lost on reset. 
