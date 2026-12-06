@@ -156,25 +156,9 @@ Submit the complete Keil project and modular source files, hardware diagram, mil
 •	Hardcoded credentials are unsuitable for production security. 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 The SmartGate Authorized Visitor Management System is implemented using the LPC2148 ARM7 microcontroller. The methodology involves the following steps:
 
-##1. System Initialization
+## 1. System Initialization
 Initialize the LPC2148 microcontroller, 16×2 LCD, GPIO pins, 4×4 keypad, RTC, timers, EINT1 interrupt, and UART0 communication. Display the system-ready message on the LCD.
 
 2. Visitor ID Input
