@@ -3,23 +3,23 @@ Password-Protected RTC Configuration
 
 ## Table of Contents
 1. [Project Overview](#1.ProjectOverview)
-2. [2.Objectives ](#2.Objectives )
-3. [3.Hardware Requirements](#2.HardwareRequirements )
-4. [4.System Architecture and Block Diagram ](#4.SystemArchitectureandBlockDiagram )
-5. [5.Hardware Connections](#5.HardwareConnections)
-6. [6.Step-by-Step Working](#6.Step-by-StepWorking)
-7. [7.Keypad Operations ](#7.KeypadOperations) 
+2. [Objectives ](#2.Objectives )
+3. [Hardware Requirements](#2.HardwareRequirements )
+4. [System Architecture and Block Diagram ](#4.SystemArchitectureandBlockDiagram )
+5. [Hardware Connections](#5.HardwareConnections)
+6. [Step-by-Step Working](#6.Step-by-StepWorking)
+7. [Keypad Operations ](#7.KeypadOperations) 
    - [LCD Display Requirements ](#LCDDisplayRequirements )
-8. [8.Demonstration Settings](#8.DemonstrationSettings)
-9. [9.Example UART0 Terminal Log](#9.ExampleUART0TerminalLog)
-10.[10.Development Milestones](#10.DevelopmentMilestones)      
+8. [Demonstration Settings](#8.DemonstrationSettings)
+9. [Example UART0 Terminal Log](#9.ExampleUART0TerminalLog)
+10.[Development Milestones](#10.DevelopmentMilestones)      
    - [Software organization ](#Softwareorganization )
-11.[11.Validation Tests ](#11.ValidationTests )
-12.[12.Implementation Notes](#12.ImplementationNotes)
-13.[13.Expected Outcome ](#13.ExpectedOutcome)
-14.[14.Student Deliverables](#14.studentDeliverables)
-15.[15.	Advantages](#15.Advantages)
-16.[16.Disadvantages and Limitations](#16.DisadvantagesandLimitations)
+11.[Validation Tests ](#11.ValidationTests )
+12.[Implementation Notes](#12.ImplementationNotes)
+13.[Expected Outcome ](#13.ExpectedOutcome)
+14.[Student Deliverables](#14.studentDeliverables)
+15.[Advantages](#15.Advantages)
+16.[Disadvantages and Limitations](#16.DisadvantagesandLimitations)
   
 
 
@@ -44,6 +44,7 @@ The system also provides password-protected administrator access through an exte
 
 
 ## 3.	Hardware Requirements 
+
 <img width="745" height="292" alt="image" src="https://github.com/user-attachments/assets/363a2968-2d0c-4084-a137-1a31d44228c2" />
 
 ## 4.	System Architecture and Block Diagram 
