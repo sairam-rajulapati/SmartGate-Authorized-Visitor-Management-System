@@ -19,6 +19,7 @@
 14. [Student Deliverables](#14.studentDeliverables)
 15. [Advantages](#15.Advantages)
 16. [Disadvantages and Limitations](#16.DisadvantagesandLimitations)
+17. [Project-Demonstration](#demonstration)
 
 
 
@@ -153,10 +154,9 @@ Submit the complete Keil project and modular source files, hardware diagram, mil
 -   No remote administration in the basic version.
 - 	Hardcoded credentials are unsuitable for production security. 
 
+## The SmartGate Authorized Visitor Management System is implemented using the LPC2148 ARM7 microcontroller. The methodology involves the following steps:
 
-The SmartGate Authorized Visitor Management System is implemented using the LPC2148 ARM7 microcontroller. The methodology involves the following steps:
-
-## 1. System Initialization
+ 1. System Initialization
 Initialize the LPC2148 microcontroller, 16×2 LCD, GPIO pins, 4×4 keypad, RTC, timers, EINT1 interrupt, and UART0 communication. Display the system-ready message on the LCD.
 
 2. Visitor ID Input
@@ -177,8 +177,38 @@ The 16×2 LCD displays visitor IDs, entry and exit status, occupancy count, date
 9. System Testing and Validation
 The complete system is tested for authorized and unauthorized IDs, duplicate entries, invalid exits, incorrect passwords, administrator lockout, RTC configuration, and accurate visit-duration calculation.
 
-##Methodology Flowchart
+## Methodology Flowchart
 
 <img width="2890" height="2572" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/22606f5a-6c30-46a0-9247-547e0fedfc12" />
 
+## 17. Project-Demonstration
+## step1: 
+- The interface shows like time and day  in the 1st line of LCD , on the 2nd line displays SW1 for IN  and  SW2 for OUT
+
+<img width="1280" height="963" alt="image" src="https://github.com/user-attachments/assets/ef61a8ed-ad08-4905-ba57-85ac15810852" />
+
+## step2: 
+- Its asking for Enter visitor ID - we enter the ID is 441
+
+<img width="1280" height="963" alt="image" src="https://github.com/user-attachments/assets/127b45cf-a1e1-41c8-bae4-b254dcdebca8" />
+
+## step3: 
+- if you enter invalid id it will dispaly the message INVALID ID - ACCESS DENIED
+- INVALID ID
+
+  <img width="1280" height="963" alt="image" src="https://github.com/user-attachments/assets/60344770-320c-448e-9274-ae0165678126" />
+
+- ACCESS DENIED
+
+<img width="1280" height="963" alt="image" src="https://github.com/user-attachments/assets/0054aec3-80c6-4b15-b80c-f07a640dd287" />
+
+## step4:
+- for exiting an ID we have an option exit id - for that SW2 (switch) is pressed,then it asking for enter exit id . now we are exiting that previously entered id i.e 441
+
+<img width="1280" height="963" alt="image" src="https://github.com/user-attachments/assets/2eabd20e-6bb4-4176-bf4c-00b0ed83aa3b" />
+
+## step5:
+- after exiting that id in the lcd it display's like exit success and duration of the ID also 
+
+<img width="1280" height="963" alt="image" src="https://github.com/user-attachments/assets/cc215633-8a03-4aa7-9a07-d41f65584f53" />
 
